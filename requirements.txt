@@ -1,0 +1,16 @@
+crewai==1.5.0
+crewai-tools==1.5.0
+python-dotenv==1.2.1
+litellm==1.80.0
+streamlit
+# Notes:
+# - I kept `crewai` and `crewai-tools` (your code imports these directly).
+# - `python-dotenv` is used to load `.env` before LLM construction.
+# - `litellm` is required for the Groq provider fallback.
+# - Add `streamlit` so you can run the UI (`app_streamlit.py`).
+#
+# If you want vector DB support (Qdrant/Chroma) add:
+# chromadb==1.1.1
+# qdrant-client==1.15.0
+
+
