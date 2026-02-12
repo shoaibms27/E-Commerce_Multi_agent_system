@@ -29,13 +29,13 @@ with col2:
 
 
 def _reload_agents_with_env(key: str, model_str: str):
-    # set env vars, reload agents module so LLM is constructed with provided key
+    
     if key:
         os.environ["GROQ_API_KEY"] = key
     if model_str:
         os.environ["MODEL"] = model_str
 
-    # reload agents module to pick up environment changes
+   
     try:
         if "agents" in globals():
             importlib.reload(agents)
@@ -50,12 +50,12 @@ if clear_btn:
     output_area.empty()
 
 if run_btn:
-    st.info("Starting tasks — this may take a while depending on the model and network.")
+    st.info("Starting tasks — this may take a while ")
     try:
         _reload_agents_with_env(groq_key, model)
         agents = globals()["agents"]
 
-        # build tasks locally (same as main.py)
+        
         from crewai import Crew, Task
 
         task1 = Task(
@@ -85,7 +85,7 @@ if run_btn:
 
     except Exception as exc:
         st.error(f"Error running tasks: {exc}")
-        # show more details in an expander
+     
         with st.expander("Details"):
             import traceback
 

@@ -1,12 +1,12 @@
 import os
 from dotenv import load_dotenv
-#here we load environment variables from a .env file
+
 load_dotenv()
 
 from crewai import Crew, Task
 from agents import research_agent, pricing_agent
 
-# print a small status about GROQ key presence 
+
 print("GROQ API Key present:", bool(os.getenv("GROQ_API_KEY")))
 
 task1 = Task(

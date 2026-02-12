@@ -17,15 +17,14 @@ Light-weight local agent project using CrewAI + Litellm (Groq) with a simple Str
 
 Quick setup (PowerShell)
 ```powershell
-# from project root
-# 1) Create venv (if not present)
+
 python -m venv venv
 
-# 2) Activate venv (PowerShell)
+
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
 . .\venv\Scripts\Activate.ps1
 
-# 3) Install dependencies
+
 .\venv\Scripts\pip.exe install -r requirements.txt
 ```
 
@@ -38,15 +37,15 @@ The code loads `.env` at startup (via `python-dotenv`).
 
 Run the example runner
 ```powershell
-# with venv active
+
 .\venv\Scripts\python.exe main.py
 ```
 
 Run the Streamlit UI
 ```powershell
-# with venv active
+
 .\venv\Scripts\python.exe -m streamlit run app_streamlit.py
-# then open http://localhost:8501 in your browser
+
 ```
 
 Notes and tips
@@ -62,18 +61,17 @@ __pycache__/
 
 Pushing to GitHub (quick)
 ```powershell
-# initialize and commit (if not already)
+
 git init
 git checkout -b main
 git add .
 git commit -m "Initial commit: Agentic AI project"
 
-# create remote via gh CLI (recommended) and push
-# (install gh: https://cli.github.com/)
+
 gh auth login
 gh repo create USERNAME/REPO --public --source=. --remote=origin --push
 
-# OR add remote manually and push
+
 git remote add origin https://github.com/USERNAME/REPO.git
 git push -u origin main
 ```
